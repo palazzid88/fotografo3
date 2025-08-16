@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Álbum de Fotos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Textura ligera de papel */
+    body {
+      background: #fdf6f0 url('https://www.transparenttextures.com/patterns/paper-fibers.png') repeat;
+    }
+
+    /* Polaroid estilo álbum */
+    .polaroid {
+      background: white;
+      padding: 0.5rem;
+      border: 1px solid #ddd;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+      transform: rotate(var(--rotate));
+      transition: transform 0.3s;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    /* Cinta adhesiva */
+    .cinta {
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 10px;
+      background: #f9d784;
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    /* Animación scroll lateral (pasar páginas) */
+    @keyframes scrollX {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .scroll-album {
+      display: flex;
+      gap: 1rem;
+      animation: scrollX 25s linear infinite;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800">
+
+  <!-- Portada del álbum -->
+  <section class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('./images/banner.jpg');">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative text-center">
+      <h1 class="text-5xl md:text-7xl font-handwriting text-white">Mi Álbum de Fotos</h1>
+      <p class="mt-4 text-xl md:text-2xl text-yellow-100">Capturando recuerdos únicos</p>
+    </div>
+  </section>
+
+  <!-- Sección Servicios estilo polaroid -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Qué hacemos</h2>
+      <div class="flex flex-wrap justify-center gap-8">
+        <div class="relative polaroid" style="--rotate: -5deg;">
+          <div class="cinta"></div>
+          <img src="./images/b1.jpg" alt="Bodas" class="rounded">
+          <p class="mt-2 text-center font-semibold">Bodas</p>
+        </div>
+        <div class="relative polaroid" style="--rotate: 3deg;">
+          <div class="cinta"></div>
+          <img src="./images/b2.jpg" alt="Cumpleaños" class="rounded">
+          <p class="mt-2 text-center font-semibold">Cumpleaños</p>
+        </div>
+        <div class="relative polaroid" style="--rotate: -2deg;">
+          <div class="cinta"></div>
+          <img src="./images/b3.jpg" alt="Eventos" class="rounded">
+          <p class="mt-2 text-center font-semibold">Eventos Empresariales</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Quién Soy estilo álbum -->
+<section class="py-16 bg-yellow-50">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-12">Quién Soy</h2>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+      
+      <!-- Foto estilo polaroid -->
+      <div class="relative polaroid" style="--rotate: 2deg;">
+        <div class="cinta"></div>
+        <img src="./images/ph.jpg" alt="Fotógrafo" class="rounded shadow-lg">
+        <p class="mt-2 text-center font-semibold text-gray-800">Fotógrafo profesional</p>
+      </div>
+
+      <!-- Descripción -->
+      <div class="text-left max-w-md bg-white p-6 rounded shadow-lg relative">
+        <div class="cinta" style="top:-0.5rem; left:50%; transform: translateX(-50%)"></div>
+        <p class="text-gray-700 leading-relaxed">
+          Soy fotógrafo profesional especializado en capturar los momentos más importantes de tu vida: bodas, cumpleaños, eventos empresariales y sesiones artísticas. 
+          Con formación en artes visuales y años de experiencia, busco que cada fotografía transmita emoción y quede como un recuerdo eterno.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Álbum de eventos con scroll lateral -->
+  <section class="py-16 bg-yellow-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Álbum de Eventos</h2>
+      <div class="overflow-x-hidden">
+        <div class="scroll-album whitespace-nowrap">
+          <img src="./images/a1.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+          <img src="./images/a2.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+          <img src="./images/a3.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+          <img src="./images/a5.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+          <img src="./images/a6.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+          <img src="./images/a7.jpg" class="inline-block w-64 h-64 object-cover rounded shadow-lg">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de testimonios tipo postales -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Lo que dicen nuestros clientes</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md relative">
+          <p class="text-gray-700">“Excelente fotógrafo, capturó cada momento importante de nuestra boda.”</p>
+          <span class="absolute -top-2 left-4 w-12 h-2 bg-yellow-300 rounded-sm"></span>
+          <p class="mt-4 font-semibold text-gray-900">Ana M.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md relative">
+          <p class="text-gray-700">“Mis hijos quedaron felices con las fotos de su cumpleaños. Súper recomendado.”</p>
+          <span class="absolute -top-2 left-4 w-12 h-2 bg-yellow-300 rounded-sm"></span>
+          <p class="mt-4 font-semibold text-gray-900">Juan P.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md relative">
+          <p class="text-gray-700">“Muy profesional y creativo. Cada evento quedó registrado de manera única.”</p>
+          <span class="absolute -top-2 left-4 w-12 h-2 bg-yellow-300 rounded-sm"></span>
+          <p class="mt-4 font-semibold text-gray-900">Lucía R.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección contacto -->
+  <section class="py-16 bg-gray-100">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">Contáctanos</h2>
+      <p class="mb-6">Escribinos y reservá tu sesión de fotos</p>
+      <form class="bg-white p-8 rounded-lg shadow-md flex flex-col gap-4">
+        <input type="text" placeholder="Nombre" class="p-3 border rounded">
+        <input type="email" placeholder="Email" class="p-3 border rounded">
+        <textarea placeholder="Mensaje" class="p-3 border rounded h-32"></textarea>
+        <button class="bg-green-500 text-white p-3 rounded hover:bg-green-600 transition">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer estilo álbum -->
+  <footer class="py-12 bg-black text-gray-300 text-center relative">
+    <p>© 2025 Mi Álbum de Fotos. Todos los derechos reservados.</p>
+    <a href="https://wa.me/5491112345678" target="_blank"
+       class="fixed bottom-6 right-6 bg-green-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-green-600 transition">
+       <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+  </footer>
+
+</body>
+</html>
